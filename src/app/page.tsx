@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/home/HeroSection";
 import ProblemSection from "@/components/home/ProblemSection";
-import HowItWorksSection from "@/components/home/HowItWorksSection";
+import ScrollStory from "@/components/home/ScrollStory";
 import FeaturesSection from "@/components/home/FeaturesSection";
 import RecordSection from "@/components/home/RecordSection";
 import PricingSection from "@/components/home/PricingSection";
 import FAQSection from "@/components/home/FAQSection";
-import CTASection from "@/components/home/CTASection";
+import DoorSection from "@/components/home/DoorSection";
+import PageSky from "@/components/decorative/PageSky";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/lib/site";
 import { OG_IMAGES } from "@/lib/pageMetadata";
@@ -34,14 +35,15 @@ export default function Home() {
   return (
     <>
       <JsonLd data={[appSchema, homeFaqSchema]} />
+      <PageSky />
       <HeroSection />
       <ProblemSection />
-      <HowItWorksSection />
+      <ScrollStory />
       <RecordSection />
       <FeaturesSection />
       <PricingSection />
       <FAQSection />
-      <CTASection />
+      <DoorSection />
     </>
   );
 }

@@ -1,5 +1,6 @@
 @import url("./theme.css");
 @import url("./animations.css");
+@import url("./scene.css");
 
 @tailwind base;
 @tailwind components;
@@ -57,40 +58,6 @@ body {
   outline: 2px solid var(--earn-deep);
   outline-offset: 3px;
   border-radius: 4px;
-}
-
-/* The app's sky (components/decorative/Scene.tsx) */
-.scene {
-  background: linear-gradient(
-    180deg,
-    #071b3a 0%,
-    #0c4a60 48%,
-    #1b7a70 74%,
-    #2a9a80 100%
-  );
-}
-.scene-sun {
-  position: absolute;
-  width: 150px;
-  height: 150px;
-  margin: -75px 0 0 -75px;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #ffe25e, #ffb31f);
-}
-.scene-sun-glow {
-  background: none;
-}
-.scene-sun::before {
-  content: "";
-  position: absolute;
-  inset: -330px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 217, 104, 0.6) 9%,
-    rgba(255, 196, 90, 0.2) 35%,
-    transparent 68%
-  );
 }
 
 .feature-card-rail {

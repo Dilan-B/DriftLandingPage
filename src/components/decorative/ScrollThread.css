@@ -7,62 +7,94 @@
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
+  /* Shown once the path has been measured. */
+  visibility: hidden;
 }
 
 .scroll-thread svg {
-  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.thread-reveal {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  overflow: hidden;
+}
+
+.thread-reveal,
+.thread-reveal svg {
+  will-change: transform;
+}
+
+.thread-track,
+.thread-draw {
+  stroke-width: 9;
+  stroke-linecap: round;
 }
 
 .thread-track {
-  stroke: var(--earn-sage);
-  stroke-opacity: 0.2;
-  stroke-width: 2;
-  stroke-linecap: round;
+  stroke: #d5e8e4;
+}
+
+.dark .thread-track {
+  stroke: #17264a;
 }
 
 .thread-draw {
   stroke: url(#thread-grad);
-  stroke-width: 3.6;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 5px rgba(255, 179, 31, 0.4));
 }
 
-.dark .thread-draw {
-  filter: drop-shadow(0 0 6px rgba(255, 210, 63, 0.5));
+.thread-ball {
+  --sun-r: 17px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
 }
 
-.scroll-thread-ball {
-  filter: drop-shadow(0 0 9px rgba(255, 179, 31, 0.6));
-  transition: opacity 0.2s ease;
-}
-
-.thread-ball-halo {
-  opacity: 0.95;
+.thread-ball > div {
+  position: absolute;
+  border-radius: 50%;
 }
 
 .thread-ball-core {
-  stroke: #ffb31f;
-  stroke-opacity: 0.6;
-  stroke-width: 1.4;
+  inset: calc(var(--sun-r) * -1);
+  background: linear-gradient(180deg, #ffe25e, #ffb31f);
 }
 
-.dark .scroll-thread-ball {
-  filter: drop-shadow(0 0 11px rgba(255, 210, 63, 0.55));
+/* The slow glow stops for people who ask for less motion (globals.css). */
+.thread-ball-halo {
+  inset: calc(var(--sun-r) * -3.4);
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 208, 74, 0.75) 25%,
+    rgba(255, 194, 74, 0.25) 55%,
+    transparent
+  );
+  animation: sun-glow 4s ease-in-out infinite alternate;
 }
 
-@media (max-width: 768px) {
-  .thread-track {
-    stroke-opacity: 0.14;
-    stroke-width: 1.4;
+@keyframes sun-glow {
+  from {
+    opacity: 0.65;
   }
+  to {
+    opacity: 1;
+  }
+}
 
+/* On phones it's a slim rail down the right edge, clear of the text. */
+@media (max-width: 767px) {
+  .thread-track,
   .thread-draw {
-    stroke-width: 2.4;
+    stroke-width: 4;
   }
 
-  .scroll-thread-ball {
-    filter: drop-shadow(0 0 7px rgba(255, 179, 31, 0.45));
+  .thread-ball {
+    --sun-r: 9px;
   }
 }

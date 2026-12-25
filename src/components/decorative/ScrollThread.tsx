@@ -32,98 +32,89 @@ function smoothPath(pts: Pt[]): string {
   return d;
 }
 
+/**
+ * The app's sun, travelling a winding path down the homepage as you scroll.
+ * It runs behind the cards and screenshots, and passes each heading.
+ *
+ * The path is as tall as the page, so nothing in it is redrawn on scroll: the
+ * coloured part sits in a window that slides down over it, and the sun moves
+ * with a transform.
+ */
 const ScrollThread = () => {
   const pathname = usePathname();
   const wrapRef = useRef<HTMLDivElement>(null);
-  const svgRef = useRef<SVGSVGElement>(null);
+  const revealRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<SVGPathElement>(null);
   const drawRef = useRef<SVGPathElement>(null);
-  const ballRef = useRef<SVGGElement>(null);
+  const ballRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (pathname !== "/") return;
 
     const wrap = wrapRef.current;
-    const svg = svgRef.current;
+    const reveal = revealRef.current;
     const track = trackRef.current;
     const draw = drawRef.current;
     const ball = ballRef.current;
-    if (!wrap || !svg || !track || !draw || !ball) return;
+    const drawSvg = draw?.ownerSVGElement;
+    const trackSvg = track?.ownerSVGElement;
+    if (!wrap || !reveal || !track || !draw || !ball || !drawSvg || !trackSvg)
+      return;
 
-    let pathLength = 0;
-    let currentDistance = 0;
-    let targetDistance = 0;
+    let samples: Pt[] = [];
+    // Tall enough to cover the screen above the sun, even mid-flick.
+    let windowHeight = 0;
+    let endY = 0;
+    let currentY = 0;
+    let targetY = 0;
     let rafId = 0;
-    let resizeQueued = false;
     let lastFrame = 0;
+    let resizeQueued = false;
 
-    const render = (distance: number) => {
-      const safeDistance = clamp(distance, 0, pathLength);
-      draw.style.strokeDashoffset = `${pathLength - safeDistance}`;
-      const pt = draw.getPointAtLength(safeDistance);
-      ball.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
-      ball.style.opacity = "1";
-    };
-
-    const findDistanceForY = (desiredY: number) => {
+    // The path only ever goes down, so each height has one x.
+    const xAt = (y: number) => {
       let lo = 0;
-      let hi = pathLength;
-
-      for (let i = 0; i < 18; i++) {
-        const mid = (lo + hi) / 2;
-        const point = draw.getPointAtLength(mid);
-        if (point.y < desiredY) lo = mid;
+      let hi = samples.length - 1;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (samples[mid].y < y) lo = mid;
         else hi = mid;
       }
-
-      return (lo + hi) / 2;
+      const a = samples[lo];
+      const c = samples[hi];
+      const t = c.y > a.y ? clamp((y - a.y) / (c.y - a.y), 0, 1) : 0;
+      return a.x + (c.x - a.x) * t;
     };
 
-    const computeTargetDistance = () => {
-      const viewportAnchor = clamp(window.innerHeight * 0.28, 150, 260);
-      const footer = document.querySelector("footer");
-      const footerTop = footer
-        ? footer.getBoundingClientRect().top + window.scrollY
-        : document.documentElement.scrollHeight;
-      const endY = Math.max(260, footerTop - 110);
-      const desiredY = clamp(window.scrollY + viewportAnchor, viewportAnchor, endY);
-
-      return findDistanceForY(desiredY);
+    const render = () => {
+      const top = Math.round(currentY) - windowHeight;
+      reveal.style.transform = `translate3d(0, ${top}px, 0)`;
+      drawSvg.style.transform = `translate3d(0, ${-top}px, 0)`;
+      ball.style.transform = `translate3d(${xAt(currentY)}px, ${currentY}px, 0)`;
     };
 
-    const animate = (time = performance.now()) => {
+    const animate = (time: number) => {
       const dt = lastFrame ? Math.min(0.05, (time - lastFrame) / 1000) : 0.016;
       lastFrame = time;
+      currentY += (targetY - currentY) * (1 - Math.exp(-16 * dt));
 
-      const stiffness = 16;
-      const ease = 1 - Math.exp(-stiffness * dt);
-      currentDistance += (targetDistance - currentDistance) * ease;
-      render(currentDistance);
-
-      if (Math.abs(targetDistance - currentDistance) > 0.35) {
+      if (Math.abs(targetY - currentY) > 0.35) {
         rafId = requestAnimationFrame(animate);
-        return;
+      } else {
+        currentY = targetY;
+        rafId = 0;
+        lastFrame = 0;
       }
-
-      currentDistance = targetDistance;
-      render(currentDistance);
-      rafId = 0;
-      lastFrame = 0;
+      render();
     };
 
-    const retarget = (snap = false) => {
-      if (!pathLength) return;
-      targetDistance = computeTargetDistance();
+    const aim = () => {
+      targetY = Math.min(window.scrollY + window.innerHeight * 0.5, endY);
+    };
 
-      if (snap) {
-        currentDistance = targetDistance;
-        render(currentDistance);
-        return;
-      }
-
-      if (!rafId) {
-        rafId = requestAnimationFrame(animate);
-      }
+    const onScroll = () => {
+      aim();
+      if (!rafId) rafId = requestAnimationFrame(animate);
     };
 
     const build = () => {
@@ -132,11 +123,12 @@ const ScrollThread = () => {
       const footerTop = footer
         ? footer.getBoundingClientRect().top + window.scrollY
         : document.documentElement.scrollHeight;
-      const height = Math.max(window.innerHeight + 1, footerTop - 84);
+      const height = Math.max(window.innerHeight + 1, footerTop);
+      windowHeight = window.innerHeight * 2;
       const isNarrow = width < 768;
       const leftX = width * 0.09;
       const rightX = width * 0.91;
-      const mobileRailX = Math.min(width - 18, Math.max(18, width * 0.94));
+      const mobileRailX = width - 9;
 
       const pts: Pt[] = [
         { x: isNarrow ? mobileRailX : width * 0.5, y: 0 },
@@ -175,24 +167,35 @@ const ScrollThread = () => {
 
       pts.push({
         x: isNarrow ? mobileRailX : width * 0.5,
-        y: Math.max(height - 80, 240),
+        // Room for the whole glow above the footer.
+        y: Math.max(height - 64, 240),
       });
 
       const d = smoothPath(pts);
-      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-      svg.setAttribute("width", String(width));
-      svg.setAttribute("height", String(height));
       wrap.style.height = `${height}px`;
+      reveal.style.height = `${windowHeight}px`;
+      for (const svg of [trackSvg, drawSvg]) {
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        svg.setAttribute("width", String(width));
+        svg.setAttribute("height", String(height));
+      }
       track.setAttribute("d", d);
       draw.setAttribute("d", d);
 
-      pathLength = draw.getTotalLength();
-      draw.style.strokeDasharray = `${pathLength}`;
-      retarget(true);
+      const length = track.getTotalLength();
+      const count = Math.ceil(length / 24);
+      samples = Array.from({ length: count + 1 }, (_, i) => {
+        const { x, y } = track.getPointAtLength((length * i) / count);
+        return { x, y };
+      });
+
+      endY = pts[pts.length - 1].y;
+      aim();
+      currentY = targetY;
+      render();
+      wrap.style.visibility = "visible";
     };
 
-    const onScroll = () => retarget();
-    const onWheel = () => requestAnimationFrame(() => retarget());
     const onResize = () => {
       if (resizeQueued) return;
       resizeQueued = true;
@@ -207,7 +210,6 @@ const ScrollThread = () => {
     const t2 = window.setTimeout(build, 1200);
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("resize", onResize);
     window.addEventListener("load", build);
 
@@ -218,11 +220,10 @@ const ScrollThread = () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", build);
       ro.disconnect();
-      if (rafId) cancelAnimationFrame(rafId);
+      cancelAnimationFrame(rafId);
     };
   }, [pathname]);
 
@@ -230,26 +231,26 @@ const ScrollThread = () => {
 
   return (
     <div ref={wrapRef} className="scroll-thread" aria-hidden="true">
-      <svg ref={svgRef} preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="thread-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--earn-sage)" />
-            <stop offset="50%" stopColor="var(--earn-terra)" />
-            <stop offset="100%" stopColor="var(--earn-sage)" />
-          </linearGradient>
-          <radialGradient id="thread-ball-grad">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="34%" stopColor="#ffc83d" />
-            <stop offset="100%" stopColor="rgba(255,179,31,0)" />
-          </radialGradient>
-        </defs>
+      <svg>
         <path ref={trackRef} className="thread-track" fill="none" />
-        <path ref={drawRef} className="thread-draw" fill="none" />
-        <g ref={ballRef} className="scroll-thread-ball">
-          <circle className="thread-ball-halo" r="15" fill="url(#thread-ball-grad)" />
-          <circle className="thread-ball-core" r="6" fill="#ffc83d" />
-        </g>
       </svg>
+      <div ref={revealRef} className="thread-reveal">
+        <svg>
+          <defs>
+            <linearGradient id="thread-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ffd968" />
+              <stop offset="45%" stopColor="#5db887" />
+              <stop offset="75%" stopColor="#2ec27e" />
+              <stop offset="100%" stopColor="#ffc83d" />
+            </linearGradient>
+          </defs>
+          <path ref={drawRef} className="thread-draw" fill="none" />
+        </svg>
+      </div>
+      <div ref={ballRef} className="thread-ball">
+        <div className="thread-ball-halo" />
+        <div className="thread-ball-core" />
+      </div>
     </div>
   );
 };

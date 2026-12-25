@@ -1,11 +1,13 @@
 import Kicker from "@/components/ui/Kicker";
 import Phone from "@/components/decorative/Phone";
+import Parallax from "@/components/decorative/Parallax";
 import Scene from "@/components/decorative/Scene";
 import { APP_STORE_URL } from "@/lib/links";
 
 const HeroSection = () => {
   return (
     <section className="relative isolate overflow-hidden text-white">
+      <Parallax />
       <Scene className="-z-10" ground="var(--paper-warm)" />
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-32 pb-20 lg:pt-36 lg:pb-24">
