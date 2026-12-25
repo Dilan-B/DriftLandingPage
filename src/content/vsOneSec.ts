@@ -15,7 +15,7 @@ export const vsOneSec: Article = {
   intro:
     "one sec and Drift both help you open distracting apps less, but in very different ways. one sec adds a short pause, like a deep breath, before an app opens. Drift keeps apps locked until you've earned the time by finishing something.",
   published: "2026-11-20",
-  updated: "2026-11-20",
+  updated: "2026-12-25",
   sections: [
     {
       heading: "The short answer",
@@ -46,11 +46,11 @@ export const vsOneSec: Article = {
               "You do a breathing exercise or small task, then choose whether to continue",
               "It opens only if you have earned time left",
             ],
-            ["Free plan", "Yes, for one app", "No"],
+            ["Free plan", "Yes, for one app", "Yes, no limits right now"],
             [
               "Paid plans",
               "Monthly, yearly or lifetime (prices vary by region)",
-              "$4.99/month or $29.99/year",
+              "Family only, from $7.99/month",
             ],
             ["Platforms", "iPhone, Android and browser extensions", "iPhone"],
             ["Family plan", "Not listed on its site", "Yes, for up to 5 kids"],
@@ -88,8 +88,8 @@ export const vsOneSec: Article = {
               text: "Drift uses Apple's Screen Time system to block them.",
             },
             {
-              title: "Finish a task",
-              text: "A task earns about half its length in screen time, up to 60 minutes per task. A 30-minute workout earns 15 minutes.",
+              title: "Plan, then do the work",
+              text: "Thirty minutes of finished work buys 15 minutes of screen time, and an hour buys 30. Short tasks add up.",
             },
             {
               title: "Spend what you earned",
@@ -111,7 +111,6 @@ export const vsOneSec: Article = {
           type: "list",
           items: [
             "**It's gentle.** A pause leaves the choice with you, which suits people who just need a moment of awareness.",
-            "**It's free to start.** You can use one sec on one app without paying. Drift has no free tier.",
             "**It works on more devices,** including Android and browser extensions for computers. Drift is iPhone only.",
             "**It's backed by published research** on how pauses reduce app openings.",
           ],

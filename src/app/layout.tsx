@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { manrope, newsreader, oswald } from "@/lib/fonts";
+import { onest, unbounded } from "@/lib/fonts";
 import "@/styles/globals.css";
 import CardNav from "@/components/shared/CardNav";
 import Footer from "@/components/shared/Footer";
@@ -12,9 +12,9 @@ import { organizationSchema, websiteSchema } from "@/lib/structuredData";
 
 const CF_ANALYTICS_TOKEN = "7120ab8188b34e949b4521f696556397";
 
-const DEFAULT_TITLE = "Drift: App Blocker That Makes You Earn Screen Time";
+const DEFAULT_TITLE = "Drift: Focus Timer, Planner & App Blocker";
 const DEFAULT_DESCRIPTION =
-  "Drift is an iPhone app blocker that locks distracting apps until you finish your tasks. Earn your screen time back and stop doomscrolling.";
+  "Plan your day, record yourself working, and keep distracting apps locked until it's done. A focus timer, daily planner and app blocker for iPhone.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,6 +29,9 @@ export const metadata: Metadata = {
     "Drift productivity",
     "app blocker",
     "app blocker for iPhone",
+    "focus timer",
+    "daily planner",
+    "study timer",
     "earn screen time",
     "reduce screen time",
     "stop doomscrolling",
@@ -69,7 +72,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7F7F4",
+  themeColor: "#071B3A",
   width: "device-width",
   initialScale: 1,
 };
@@ -86,7 +89,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${oswald.variable} ${manrope.variable}`}
+      className={`${onest.variable} ${unbounded.variable}`}
       suppressHydrationWarning
     >
       <head>

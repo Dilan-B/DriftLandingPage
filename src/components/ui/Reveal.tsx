@@ -12,7 +12,8 @@ interface RevealProps {
 }
 
 /**
- * Subtle fade-up on scroll into view. Reusable across card grids.
+ * Small lift on scroll into view. Reusable across card grids. Never fades from
+ * invisible: if a script fails to load, the content must still be there.
  * Reduced-motion users get the content plainly, always visible. The branch is
  * gated behind a mount flag so SSR and first client render match.
  */
@@ -28,8 +29,8 @@ const Reveal = ({ children, className, delay = 0, y = 18 }: RevealProps) => {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >

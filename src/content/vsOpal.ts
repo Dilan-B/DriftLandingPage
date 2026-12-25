@@ -14,7 +14,7 @@ export const vsOpal: Article = {
   intro:
     "Opal and Drift both block distracting apps using Apple's Screen Time system. Opal is built around rules and focus sessions you set. Drift is built around earning: apps unlock after you've finished something. Here's an honest look at both.",
   published: "2026-11-20",
-  updated: "2026-11-20",
+  updated: "2026-12-25",
   sections: [
     {
       heading: "The short answer",
@@ -22,7 +22,7 @@ export const vsOpal: Article = {
       blocks: [
         {
           type: "p",
-          text: "Choose **Opal** if you want polished focus sessions and schedules across your iPhone, Android and Mac, plus a free plan to start. Choose **Drift** if you want your screen time tied to getting real things done, at a lower price, on iPhone.",
+          text: "Choose **Opal** if you want polished focus sessions and schedules across your iPhone, Android and Mac, plus a free plan to start. Choose **Drift** if you want your screen time tied to getting real things done, for free, on iPhone.",
         },
       ],
     },
@@ -45,11 +45,11 @@ export const vsOpal: Article = {
               "When a session, schedule or limit ends",
               "When you've earned time, which drains while you use them",
             ],
-            ["Free plan", "Yes, up to 3 rules", "No"],
+            ["Free plan", "Yes, up to 3 rules", "Yes, no limits right now"],
             [
               "Paid price",
               "$19.99/month, $99.99/year, or $399 lifetime",
-              "$4.99/month or $29.99/year",
+              "Family only, from $7.99/month",
             ],
             ["Strictest setting", "Hard Mode (can't turn Opal off)", "No ignore button; unlock only by earning"],
             ["Platforms", "iPhone, Android and Mac", "iPhone"],
@@ -88,22 +88,22 @@ export const vsOpal: Article = {
               text: "Drift uses Apple's Screen Time system to block them.",
             },
             {
-              title: "Finish a task",
-              text: "A task earns about half its length in screen time, up to 60 minutes per task. A 30-minute workout earns 15 minutes.",
+              title: "Plan, then do the work",
+              text: "Thirty minutes of finished work buys 15 minutes of screen time, and an hour buys 30. Short tasks add up.",
             },
             {
               title: "Spend what you earned",
               text: "Your balance only goes down while you use blocked apps. At zero, they lock again.",
             },
             {
-              title: "Earn more by doing more",
-              text: "There's no ignore button. You can also earn time with a Drift In focus session.",
+              title: "Record yourself if you like",
+              text: "Drift can film a timelapse while you work. It stays on your phone unless you share it.",
             },
           ],
         },
         {
           type: "p",
-          text: "Drift also has **blocked hours** (like 10 PM to 7 AM, when blocked apps stay locked regardless of your balance), recurring tasks, and a Family plan where parents set tasks and approve them on their kids' iPhones. See [how the Family plan works](/family).",
+          text: "Drift also has **blocked hours** (like 10 PM to 7 AM, when blocked apps stay locked regardless of your balance) and a Family plan where parents set tasks and approve them on their kids' iPhones. See [how the Family plan works](/family).",
         },
       ],
     },
@@ -115,7 +115,7 @@ export const vsOpal: Article = {
           type: "list",
           items: [
             "**It works across devices.** Opal runs on iPhone, Android and Mac. Drift is iPhone only.",
-            "**There's a free plan.** You can try Opal's core blocking with up to three rules without paying. Drift has no free tier.",
+            "**It has more ways to block.** Schedules, time limits and open limits can all run side by side.",
             "**Hard Mode is very strict.** If you want a lock you genuinely can't switch off mid-session, Opal Pro offers that.",
             "**Allow Only mode** makes it easy to block everything except a short list of apps.",
           ],
@@ -130,7 +130,7 @@ export const vsOpal: Article = {
           type: "list",
           items: [
             "**Screen time is earned, not just scheduled.** Drift connects your to-do list to your phone, so scrolling becomes a reward for finishing things rather than something you wait out.",
-            "**It costs less.** Drift is $4.99 a month or $29.99 a year, compared with Opal Pro's $19.99 a month or $99.99 a year.",
+            "**It costs less.** Personal accounts on Drift are free with no limits right now, compared with Opal Pro's $19.99 a month or $99.99 a year.",
             "**It has a Family plan.** Parents can assign tasks and approve them before their kids' screen time unlocks.",
             "**Flexible time, not fixed windows.** Instead of all-or-nothing sessions, you get a balance you can spend when it suits you.",
           ],
@@ -157,7 +157,7 @@ export const vsOpal: Article = {
     {
       question: "Is Drift cheaper than Opal?",
       answer:
-        "Yes. Drift is $4.99 a month or $29.99 a year. Opal Pro is listed at $19.99 a month, $99.99 a year, or $399 lifetime, though Opal also has a free plan with up to three rules.",
+        "Yes. Drift is free for personal use right now, with no limits. Opal Pro is listed at $19.99 a month, $99.99 a year, or $399 lifetime, though Opal also has a free plan with up to three rules.",
     },
     {
       question: "Does Drift have a Hard Mode like Opal?",

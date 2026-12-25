@@ -1,5 +1,4 @@
 import Kicker from "@/components/ui/Kicker";
-import BlurText from "@/components/ui/BlurText";
 
 interface LegalPageLayoutProps {
   title: string;
@@ -20,16 +19,11 @@ const LegalPageLayout = ({
     <div className="bg-paper-warm">
       {/* header band */}
       <header className="bg-paper-cream border-b border-line">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-16 pb-12">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-28 pb-12">
           <Kicker>Legal</Kicker>
-          <BlurText
-            as="h1"
-            text={title}
-            animateBy="words"
-            direction="top"
-            delay={90}
-            className="mt-5 font-display text-4xl sm:text-5xl leading-tight text-ink-deep"
-          />
+          <h1 className="mt-5 font-display text-4xl sm:text-5xl leading-tight text-ink-deep">
+            {title}
+          </h1>
           {intro && (
             <p className="mt-4 text-lg text-ink-mid leading-relaxed max-w-2xl">
               {intro}

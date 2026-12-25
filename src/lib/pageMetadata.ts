@@ -6,7 +6,7 @@ export const OG_IMAGES = [
     url: "/og-image.png",
     width: 1200,
     height: 630,
-    alt: "Drift — the iPhone app blocker that makes you earn your screen time",
+    alt: "Get your day done with Drift: focus timer, planner and app blocker for iPhone",
   },
 ];
 

@@ -19,13 +19,14 @@ const sections = [
   { id: "information-collect", title: "Information We Collect" },
   { id: "on-device", title: "What Stays on Your Device" },
   { id: "how-we-use", title: "How We Use Information" },
-  { id: "ai-verification", title: "AI Task Verification" },
-  { id: "social", title: "Friends & Challenges" },
+  { id: "ai-verification", title: "Recordings & AI Checks" },
+  { id: "social", title: "Friends" },
   { id: "family", title: "Family Plan & Children" },
   { id: "data-sharing", title: "Service Providers" },
   { id: "data-retention", title: "Data Retention & Deletion" },
   { id: "your-choices", title: "Your Choices & Rights" },
   { id: "security", title: "Security" },
+  { id: "older-versions", title: "Older App Versions" },
   { id: "website", title: "This Website" },
   { id: "changes", title: "Changes" },
   { id: "contact", title: "Contact Us" },
@@ -37,7 +38,7 @@ const PrivacyPage = () => (
   <LegalPageLayout
     title="Privacy Policy"
     intro="We've kept this short and human-readable. Here's exactly what Drift collects, why, and who can see it."
-    lastUpdated="November 20, 2026"
+    lastUpdated="December 25, 2026"
     sections={sections}
   >
     <section id="overview">
@@ -61,39 +62,52 @@ const PrivacyPage = () => (
       <p>For personal and parent accounts:</p>
       <ul>
         <li>
-          <strong>Account information:</strong> your email address, a username,
-          and an optional profile photo. Passwords are handled by our
+          <strong>Account information:</strong> your email address, or the
+          identifier Apple or Google gives us if you sign in with them, plus a
+          username and an optional profile photo. Passwords are handled by our
           authentication provider; we never see them.
         </li>
         <li>
           <strong>Task and time data:</strong> the tasks you create, complete or
-          delete (title, length, category), your earned screen-time balance,
-          minutes used, levels, XP and streaks.
+          delete (title, length, category), your screen-time balance, and the
+          minutes you earn and use. Accounts made before version 2.0 may also
+          hold levels, XP and streaks from features we&apos;ve removed.
         </li>
         <li>
-          <strong>Proof results:</strong> when a task needs proof, we keep the
-          type of proof (note, photo or video) and a short written summary of
-          what it showed. We don&apos;t store the photos or video frames
-          themselves. See <a href="#ai-verification">AI Task Verification</a>.
+          <strong>Proof results:</strong> the type of proof (note, photo, video
+          or recording), any note you write, a short description of what the
+          proof showed, and the result. We don&apos;t store the photos, videos or
+          still pictures themselves. See{" "}
+          <a href="#ai-verification">Recordings &amp; AI Checks</a>.
         </li>
         <li>
-          <strong>Friends and challenges:</strong> who you&apos;re connected to
-          and the challenges you send or receive.
+          <strong>Friends:</strong> who you&apos;re connected to, and requests
+          you send or receive. We also keep a one-way hash of your email address
+          so people who already have it can find you from their contacts.
         </li>
         <li>
-          <strong>Subscription status:</strong> whether your subscription is
-          active and when it renews. Apple handles payment; we never receive
-          your card details.
+          <strong>Setup answers:</strong> the choices you make when you first
+          set up Drift, such as which tasks to start with.
+        </li>
+        <li>
+          <strong>Subscription status:</strong> whether you have a subscription
+          and when it renews. Apple handles payment; we never receive your card
+          details.
         </li>
         <li>
           <strong>Usage events and device information:</strong> events such as
-          app opened, task created or completed, and screens viewed, plus your
-          iOS version and app version. These are stored with our own database,
-          not a third-party analytics or advertising service.
+          app opened, day planned, task started or completed, and screens viewed,
+          plus how many apps you chose to block (never which ones), your iOS
+          version and app version. These are stored in our own database, not
+          with a third-party analytics or advertising service.
         </li>
         <li>
-          <strong>Notification token:</strong> so we can send you
-          notifications you&apos;ve allowed.
+          <strong>Notification token and app language:</strong> so we can send
+          you notifications you&apos;ve allowed, in your language.
+        </li>
+        <li>
+          <strong>Hashed IP address:</strong> only when you redeem a code, to
+          stop abuse.
         </li>
         <li>
           <strong>Support messages and feedback</strong> you send us.
@@ -103,26 +117,28 @@ const PrivacyPage = () => (
           access code for a research study that asks for one.
         </li>
       </ul>
+      <p>
+        Child accounts collect much less. See{" "}
+        <a href="#family">Family Plan &amp; Children</a>.
+      </p>
     </section>
 
     <section id="on-device">
       <h2>What Stays on Your Device</h2>
-      <p>Several features work entirely on your iPhone and don&apos;t send data to us:</p>
       <ul>
+        <li>
+          <strong>Your recordings:</strong> when you record yourself working,
+          the timelapse is made and kept on your iPhone. It leaves your phone only
+          if you share it. You can delete it in the app at any time.
+        </li>
         <li>
           <strong>Blocked apps:</strong> Apple&apos;s Screen Time system gives
           Drift anonymous tokens for the apps you pick. We can&apos;t see which
           apps they are, and we don&apos;t see which apps you use.
         </li>
         <li>
-          <strong>Calendar and places:</strong> if you turn on task suggestions,
-          Drift reads your calendar and saved locations on your device to
-          suggest tasks. Calendar events and coordinates are not uploaded.
-        </li>
-        <li>
-          <strong>Motion, NFC and Health:</strong> Sleep Guard, Lockbox and the
-          steps shortcut check motion, an NFC tag or your step count on your
-          device.
+          <strong>Motion:</strong> the camera uses it to tell which way up your
+          phone is. It isn&apos;t stored or sent.
         </li>
         <li>
           <strong>Contacts:</strong> if you choose to find friends from your
@@ -131,13 +147,18 @@ const PrivacyPage = () => (
           accounts, and they aren&apos;t stored.
         </li>
       </ul>
+      <p>
+        Drift doesn&apos;t record sound. The microphone permission exists only
+        because a camera component we use requires it. Drift doesn&apos;t use
+        your location, calendar or Health data.
+      </p>
     </section>
 
     <section id="how-we-use">
       <h2>How We Use Information</h2>
       <ul>
         <li>To run Drift: track tasks, earned time and blocking</li>
-        <li>To value tasks and check proof with AI (personal accounts)</li>
+        <li>To check proof of finished tasks with AI (personal accounts)</li>
         <li>To connect you with friends you add</li>
         <li>To send notifications you&apos;ve allowed</li>
         <li>To understand how the app is used and fix problems</li>
@@ -148,30 +169,56 @@ const PrivacyPage = () => (
     </section>
 
     <section id="ai-verification">
-      <h2>AI Task Verification</h2>
+      <h2>Recordings &amp; AI Checks</h2>
       <p>
-        For personal accounts, Drift uses OpenAI&apos;s API to estimate how
-        much screen time a task is worth (based on its title and length) and to
-        check proof when a task needs it. Proof you submit (a note, a photo, or
-        still frames taken from a short video) is sent through our server to
-        OpenAI for that check. Videos never leave your phone; only a few still
-        frames do.
+        On personal accounts, Drift uses OpenAI&apos;s API to check that a task
+        was done. What we send depends on the proof you choose:
+      </p>
+      <ul>
+        <li>
+          <strong>A recording of you working:</strong> up to five still pictures
+          taken from it. The timelapse itself is not uploaded.
+        </li>
+        <li>
+          <strong>A photo:</strong> the photo.
+        </li>
+        <li>
+          <strong>A short video:</strong> a few still pictures taken from it. The
+          video itself is not uploaded.
+        </li>
+        <li>
+          <strong>A written note:</strong> what you wrote.
+        </li>
+      </ul>
+      <p>
+        The task&apos;s title and length go with it. Everything passes through our
+        server to OpenAI for the check. Recording is optional: you can always use
+        a plain timer and another kind of proof.
       </p>
       <p>
-        We keep the result and a short written summary of the proof, not the
-        images. Under OpenAI&apos;s API terms, this data isn&apos;t used to
-        train their models. AI can make mistakes; if you think a decision was
-        wrong, contact us. AI verification is never used for child accounts.
+        We don&apos;t keep the pictures. We keep the result and a short written
+        description of what they showed. Under OpenAI&apos;s API terms, this data
+        isn&apos;t used to train their models, and they may hold it for up to 30
+        days to check for abuse. We don&apos;t use facial recognition. Please avoid
+        filming other people.
+      </p>
+      <p>
+        AI can make mistakes; if you think a decision was wrong, contact us. AI
+        checks are never used for child accounts.
       </p>
     </section>
 
     <section id="social">
-      <h2>Friends &amp; Challenges</h2>
+      <h2>Friends</h2>
       <p>
-        Friends you add can see your username, profile photo, level, and how
-        much screen time you earned and used today. They can&apos;t see your
-        tasks. People can find you only by typing your exact username. You can
-        remove a friend at any time.
+        Friends you add can see your username, profile photo, and how much screen
+        time you earned and used today. They can&apos;t see your tasks, your proof
+        or your recordings unless you share a recording yourself.
+      </p>
+      <p>
+        People can find you by typing your exact username, or from their contacts
+        if they have the email address you use for Drift. You can remove a friend
+        at any time.
       </p>
     </section>
 
@@ -184,13 +231,19 @@ const PrivacyPage = () => (
         plan.
       </p>
 
-      <h3>How a child account is created</h3>
+      <h3>A parent agrees first</h3>
       <p>
-        A parent first creates their own Drift account and Family plan, which
-        gives them a private family code. A child account can be created only
-        by entering that code on the child&apos;s iPhone, so a child can&apos;t
-        join without a parent choosing to share it. Children don&apos;t create
-        an email address or password, and never see a payment screen.
+        A parent creates their own Drift account, chooses a Family plan, reads our
+        notice in the app and agrees to it. Until then, the private family code
+        doesn&apos;t work and no child can join. Apple processes the Family
+        purchase and notifies the account holder, and that purchase together with
+        the agreement is how we confirm an adult is giving permission. We record
+        when a parent agreed and to which version of the notice.
+      </p>
+      <p>
+        A child then joins by entering the family code on their own iPhone.
+        Children don&apos;t create an email address or password, and never see a
+        payment screen.
       </p>
 
       <h3>What we collect from a child account</h3>
@@ -198,39 +251,44 @@ const PrivacyPage = () => (
         <li>The name entered when joining (we recommend a first name or nickname)</li>
         <li>An automatically generated username and account ID</li>
         <li>Tasks their parent assigns, and whether each one is done, approved or sent back</li>
-        <li>Their screen-time balance and minutes used on blocked apps (not which apps)</li>
+        <li>Their screen-time balance, minutes used on blocked apps (not which apps), and the app categories their parent allows</li>
         <li>App requests they type, such as the name of an app they&apos;d like to use</li>
-        <li>Usage events, iOS and app version, and a notification token, as described above</li>
+        <li>A notification token and app language, so their phone can get alerts</li>
       </ul>
       <p>
-        We don&apos;t collect a child&apos;s email, phone number, photos,
-        location, contacts or calendar. Child accounts don&apos;t use AI
-        verification or friends and challenges.
+        We don&apos;t collect a child&apos;s email, phone number, photos, videos,
+        recordings, birthday, location, contacts or calendar. We don&apos;t
+        collect usage events from child accounts. Nothing a child does is sent to
+        OpenAI, and child accounts don&apos;t have friends.
       </p>
 
       <h3>Who can see it</h3>
       <p>
         A child&apos;s information is visible to the parent who owns the family
         and to the child. It isn&apos;t shown to other users, used for
-        advertising, or sold. Our service providers process it only to run
-        the app (see <a href="#data-sharing">Service Providers</a>).
+        advertising, or sold. Only the providers that store it (Supabase) and
+        deliver notifications (Expo and Apple) process it for us.
       </p>
 
       <h3>Parents&apos; rights</h3>
-      <p>
-        Parents can see their child&apos;s tasks, approvals, history and
-        remaining time in their own Drift app. A parent can also ask us at any
-        time to:
-      </p>
+      <p>In the parent&apos;s Drift app, a parent can at any time:</p>
       <ul>
-        <li>Give them a copy of the information we hold about their child</li>
-        <li>Delete their child&apos;s account and information</li>
-        <li>Stop any further collection from their child</li>
+        <li>
+          <strong>Review</strong> what we hold about each child: tap{" "}
+          <strong>Data</strong> next to their name
+        </li>
+        <li>
+          <strong>Delete</strong> a child&apos;s data from the same screen
+        </li>
+        <li>
+          <strong>Withdraw consent</strong> in Profile, which deletes every
+          child&apos;s data and stops any more being collected
+        </li>
       </ul>
       <p>
-        Email <Mail /> from the email address on the parent account. We may ask
-        a few questions to confirm you&apos;re the parent before we act. Deleting
-        a child&apos;s information ends their access to Drift.
+        You can also email <Mail /> from the address on the parent account. We may
+        ask a few questions to confirm you&apos;re the parent before we act.
+        Deleting a child&apos;s information ends their access to Drift.
       </p>
       <p>
         If you believe a child under 13 is using a personal account rather than a
@@ -251,8 +309,8 @@ const PrivacyPage = () => (
           (United States)
         </li>
         <li>
-          <strong>OpenAI:</strong> AI task valuation and proof checks
-          (personal accounts only)
+          <strong>OpenAI:</strong> checking proof of finished tasks (personal
+          accounts only)
         </li>
         <li>
           <strong>Apple and RevenueCat:</strong> subscriptions and payments
@@ -261,7 +319,11 @@ const PrivacyPage = () => (
           <strong>Expo and Apple:</strong> delivering push notifications
         </li>
         <li>
-          <strong>Resend:</strong> account emails such as password resets
+          <strong>Google:</strong> sign-in, if you choose Google
+        </li>
+        <li>
+          <strong>Resend:</strong> account emails such as password resets, and
+          messages sent from this website&apos;s forms
         </li>
         <li>
           <strong>Cloudflare:</strong> hosting this website
@@ -275,19 +337,42 @@ const PrivacyPage = () => (
 
     <section id="data-retention">
       <h2>Data Retention &amp; Deletion</h2>
+      <ul>
+        <li>
+          <strong>Your account and what you create:</strong> until you delete
+          your account
+        </li>
+        <li>
+          <strong>Usage events:</strong> 13 months
+        </li>
+        <li>
+          <strong>Records of AI checks:</strong> 90 days. The result and short
+          description stay on the task.
+        </li>
+        <li>
+          <strong>Notification tokens:</strong> 9 months after your device last
+          checks in
+        </li>
+        <li>
+          <strong>A child&apos;s data:</strong> until a parent deletes it, removes
+          the child, withdraws consent or deletes their own account, and
+          automatically after 18 months with no activity
+        </li>
+        <li>
+          <strong>Subscription records:</strong> as long as billing, tax and
+          dispute rules require
+        </li>
+      </ul>
       <p>
-        We keep your information while your account is active. You can delete
-        your account from your profile in the app. When you do, we remove or
-        anonymize the personal information tied to it: your username, photo,
-        task titles, balance and subscription details. Copies may remain in
-        backups for a limited time before they&apos;re overwritten, and we keep
-        records only where the law requires it.
+        You can delete your account from Profile in the app. This permanently
+        erases your profile, photo, tasks, history, friendships and usage events,
+        and any children in your family. Recordings on that phone are deleted
+        too. Copies may remain in backups for a
+        limited time before they&apos;re overwritten.
       </p>
       <p>
-        When a parent deletes their account, their family is closed and
-        children are removed from it. A child&apos;s own information is
-        deleted when a parent asks us to (see{" "}
-        <a href="#family">Parents&apos; rights</a>).
+        Deleting your account doesn&apos;t cancel an Apple subscription. Cancel it
+        in your iPhone&apos;s Settings, under your name, then Subscriptions.
       </p>
     </section>
 
@@ -295,8 +380,8 @@ const PrivacyPage = () => (
       <h2>Your Choices &amp; Rights</h2>
       <ul>
         <li>Edit your username and profile photo in the app</li>
-        <li>Turn off notifications in iOS Settings</li>
-        <li>Turn calendar and place suggestions on or off in the app</li>
+        <li>Use Drift without recording yourself, and delete any recording you&apos;ve made</li>
+        <li>Turn camera, photos, contacts, motion or notification access off in iOS Settings</li>
         <li>Delete your account in the app</li>
         <li>
           Ask for a copy of your data, a correction, or deletion by emailing{" "}
@@ -314,12 +399,27 @@ const PrivacyPage = () => (
       <h2>Security</h2>
       <p>
         Data is encrypted in transit and at rest with our hosting provider.
-        Access rules in our database stop one account from reading another
-        account&apos;s data; the only exception is a parent seeing their own
-        children&apos;s information. Your sign-in session is stored encrypted on
+        Access rules in our database stop one account from reading another account&apos;s
+        data. The exceptions are a parent seeing their own children&apos;s
+        information, and friends seeing what&apos;s listed under{" "}
+        <a href="#social">Friends</a>. Your sign-in session is stored encrypted on
         your phone. No system is perfectly secure, but we work to protect your
         information and will notify you if a breach affects you, as the law
         requires.
+      </p>
+    </section>
+
+    <section id="older-versions">
+      <h2>Older App Versions</h2>
+      <p>
+        Versions before 2.0 had features we&apos;ve since removed: Lockbox, Sleep
+        Guard, challenges, and task suggestions from your calendar and saved
+        places. If you still use an older version, these work on your device:
+        motion, NFC tags, calendar events and locations are not uploaded, except
+        for tasks you choose to keep. Challenges you send are stored with your
+        account, and older versions may send a task&apos;s title and length to
+        OpenAI to estimate how much time it&apos;s worth. Updating to 2.0 turns off
+        saved-place detection.
       </p>
     </section>
 
@@ -328,8 +428,9 @@ const PrivacyPage = () => (
       <p>
         driftproductivity.com doesn&apos;t have accounts or logins. We use
         Cloudflare Web Analytics, which counts visits without cookies and
-        without tracking you across sites. If you use the contact form, it
-        opens an email in your own email app; we only receive what you send.
+        without tracking you across sites. If you use the Contact
+        or Partner form, what you type is sent through our server (Supabase) and
+        emailed to us by Resend, so we can reply.
       </p>
     </section>
 

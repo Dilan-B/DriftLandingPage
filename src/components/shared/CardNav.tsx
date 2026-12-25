@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
+import DriftMark from "@/components/decorative/DriftMark";
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import { APP_STORE_URL } from "@/lib/links";
 import "./CardNav.css";
@@ -22,20 +23,20 @@ interface NavItem {
 const ITEMS: NavItem[] = [
   {
     label: "Explore",
-    bgColor: "#1F3A2A",
-    textColor: "#FAF6EE",
+    bgColor: "#0B5A43",
+    textColor: "#FFFFFF",
     links: [
       { label: "How it works", href: "/#how", ariaLabel: "How Drift works" },
       { label: "Features", href: "/#features", ariaLabel: "Drift features" },
-      { label: "Growth ladder", href: "/#ladder", ariaLabel: "The growth ladder" },
+      { label: "Record yourself", href: "/#record", ariaLabel: "Record yourself working" },
       { label: "Pricing", href: "/#pricing", ariaLabel: "Pricing" },
       { label: "Family plan", href: "/family", ariaLabel: "The Family plan" },
     ],
   },
   {
     label: "Guides",
-    bgColor: "#223F2D",
-    textColor: "#FAF6EE",
+    bgColor: "#0C4A60",
+    textColor: "#FFFFFF",
     links: [
       { label: "Stop doomscrolling", href: "/guides/how-to-stop-doomscrolling", ariaLabel: "How to stop doomscrolling" },
       { label: "Reduce screen time", href: "/guides/reduce-screen-time-iphone", ariaLabel: "How to reduce screen time on iPhone" },
@@ -46,8 +47,8 @@ const ITEMS: NavItem[] = [
   },
   {
     label: "Help",
-    bgColor: "#26472F",
-    textColor: "#FAF6EE",
+    bgColor: "#16417A",
+    textColor: "#FFFFFF",
     links: [
       { label: "Support & FAQ", href: "/support", ariaLabel: "Support" },
       { label: "Contact", href: "/contact", ariaLabel: "Contact us" },
@@ -56,8 +57,8 @@ const ITEMS: NavItem[] = [
   },
   {
     label: "Legal",
-    bgColor: "#2A4D38",
-    textColor: "#FAF6EE",
+    bgColor: "#0E1B5C",
+    textColor: "#FFFFFF",
     links: [
       { label: "Privacy", href: "/privacy", ariaLabel: "Privacy policy" },
       { label: "Terms", href: "/terms", ariaLabel: "Terms of service" },
@@ -213,8 +214,8 @@ const CardNav = ({ ease = "power3.out" }: { ease?: string }) => {
           </div>
 
           <Link href="/" className="card-nav-logo" aria-label="Drift home">
+            <DriftMark className="card-nav-mark" />
             <span className="card-nav-wordmark">Drift</span>
-            <span className="card-nav-dot" />
           </Link>
 
           <div className="card-nav-right">

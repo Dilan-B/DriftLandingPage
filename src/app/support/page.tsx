@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/pageMetadata";
 export const metadata: Metadata = pageMetadata({
   title: "Support & FAQ",
   description:
-    "Get help with Drift, the iPhone app blocker. Answers on blocking apps, earning screen time, task verification, Family plans, and billing.",
+    "Get help with Drift, the iPhone app blocker. Answers on blocking apps, recording yourself, task checks, Family plans, and billing.",
   path: "/support",
 });
 
@@ -37,7 +37,17 @@ const categories = [
       {
         question: "Can I change which apps are blocked?",
         answer:
-          "Yes. Manage your shielded apps anytime in Drift's settings. Removing an app takes effect once your current session rules allow it.",
+          "Yes, any time from the Profile tab in Drift.",
+      },
+      {
+        question: "Why are my apps locked in the morning?",
+        answer:
+          "Each day starts at 4 AM with your apps locked. Add two tasks to your plan and you get 30 minutes.",
+      },
+      {
+        question: "Why didn't my apps lock or unlock right away?",
+        answer:
+          "Drift tells iOS what to block, and iOS decides the exact moment, so it can happen a little late. If it doesn't catch up, open Drift and check that Screen Time access is still on.",
       },
       {
         question: "What happens if I force-close Drift?",
@@ -53,12 +63,17 @@ const categories = [
       {
         question: "What if the AI rejects my submission?",
         answer:
-          "AI makes mistakes. If you believe a task was completed correctly, appeal in the app or email support — we review appeals manually.",
+          "AI makes mistakes. Try again with a clearer photo or a short note about what you did. If it still seems wrong, email us and we'll look at it.",
       },
       {
-        question: "Can I create custom tasks?",
+        question: "Where do my recordings go?",
         answer:
-          "Yes. Build your own tasks around your goals, or pull from Drift's suggested task library.",
+          "They're made and kept on your iPhone. You can watch, share or delete them from the Profile tab. A few still pictures are sent to be checked by AI, and we don't keep them.",
+      },
+      {
+        question: "How does finished work turn into screen time?",
+        answer:
+          "Thirty minutes of finished work buys 15 minutes, and an hour buys 30. Shorter tasks add up, and you can save the time for later that day.",
       },
     ],
   },
@@ -74,7 +89,7 @@ const categories = [
       {
         question: "How do I delete my account?",
         answer:
-          "Account deletion is handled inside the Drift app through Settings. This website does not manage accounts.",
+          "Open the Profile tab in Drift and choose to delete your account. This website does not manage accounts.",
       },
     ],
   },
@@ -85,12 +100,12 @@ const categories = [
       {
         question: "Is my data secure?",
         answer:
-          "Yes. We use industry-standard encryption in transit and at rest. See our Privacy Policy for the full picture.",
+          "Your data is encrypted in transit and at rest. See our Privacy Policy for the full picture.",
       },
       {
         question: "Can I download my data?",
         answer:
-          "Yes. Request a copy in the app under Privacy & Data and we'll provide it within 30 days.",
+          "Yes. Email us from the address on your account and we'll send you a copy within 30 days.",
       },
     ],
   },
@@ -101,7 +116,7 @@ const categories = [
       {
         question: "How much does Drift cost?",
         answer:
-          "Personal is $4.99/month or $29.99/year. Family — where a parent assigns tasks to their kids' devices and approves them to unlock screen time — runs $7.99/month for one child up to $19.99/month for five. There's no free tier.",
+          "Personal accounts are free right now, with no limits and no ads. Family, where a parent sets tasks on their kids' iPhones and approves them, is a subscription: $7.99/month for one child up to $19.99/month for five.",
       },
       {
         question: "Is Drift used in research?",
@@ -143,7 +158,7 @@ const SupportPage = () => {
   return (
     <div className="bg-paper-warm">
       <header className="bg-paper-cream border-b border-line">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-16 pb-12 text-center">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-28 pb-12 text-center">
           <Kicker className="justify-center">Support</Kicker>
           <h1 className="mt-5 font-display text-4xl sm:text-5xl text-ink-deep">
             How can we help?

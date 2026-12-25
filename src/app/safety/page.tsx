@@ -22,30 +22,33 @@ const SafetyPage = () => (
   <LegalPageLayout
     title="Safety & AI Verification"
     intro="A plain explanation of how AI helps verify tasks — and where its limits are."
-    lastUpdated="June 17, 2026"
+    lastUpdated="December 25, 2026"
     sections={sections}
   >
     <section id="how-ai-works">
       <h2>How AI Verification Works</h2>
       <p>
-        When you submit proof of a completed task, Drift may use AI to help
-        confirm it. In short:
+        On personal accounts, Drift uses AI to check that a task was done. It is
+        never used for children&apos;s accounts, where a parent decides. In
+        short:
       </p>
       <ul>
         <li>
-          <strong>You submit proof</strong> — a photo, a note, or a task status
+          <strong>You show what you did</strong> — a recording of yourself
+          working, a photo, a short video, or a written note
         </li>
         <li>
-          <strong>AI reviews it</strong> — the system checks the proof against
-          the task
+          <strong>AI reviews it</strong> — a few still pictures (never the whole
+          video) or your note are checked against the task
         </li>
         <li>
-          <strong>You get feedback</strong> — approved, needs review, or a
-          request for more
+          <strong>You get an answer</strong> — accepted, or a reason why not, so
+          you can try again
         </li>
         <li>
-          <strong>It learns over time</strong> — getting better at recognizing
-          your tasks
+          <strong>We don&apos;t keep the pictures</strong> — only the result and
+          a short description. See our{" "}
+          <a href="/privacy#ai-verification">privacy policy</a>
         </li>
       </ul>
     </section>
@@ -59,11 +62,8 @@ const SafetyPage = () => (
           manual review.
         </li>
         <li>
-          <strong>Humans stay in the loop</strong> for edge cases.
-        </li>
-        <li>
-          <strong>We improve continuously</strong> by tracking where AI falls
-          short.
+          <strong>You can try again</strong> with a clearer photo or a short
+          note.
         </li>
       </ul>
     </section>
@@ -84,8 +84,8 @@ const SafetyPage = () => (
           addresses
         </li>
         <li>
-          <strong>Other people&apos;s information</strong> — keep friends and
-          family private
+          <strong>Other people</strong> — keep friends, family and classmates out
+          of your recordings and photos
         </li>
       </ul>
       <p>

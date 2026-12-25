@@ -16,7 +16,7 @@ const ContactPage = () => {
   return (
     <div className="bg-paper-warm">
       <header className="bg-paper-cream border-b border-line">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-16 pb-12 text-center">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-28 pb-12 text-center">
           <Kicker className="justify-center">We&apos;re listening</Kicker>
           <h1 className="mt-5 font-display text-4xl sm:text-5xl text-ink-deep">
             Get in touch

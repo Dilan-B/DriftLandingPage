@@ -6,7 +6,7 @@ const FAQSection = () => {
 
 
   return (
-    <section className="bg-paper-cream border-y border-line">
+    <section className="border-t border-line">
       <div className="max-w-3xl mx-auto px-5 sm:px-8 py-24">
         <div className="text-center">
           <Kicker className="justify-center">Questions</Kicker>

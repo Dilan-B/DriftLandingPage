@@ -97,7 +97,7 @@ export const stopDoomscrolling: Article = {
         },
         {
           type: "p",
-          text: "That's how [Drift](/) works. It locks the apps you choose, and you unlock time by finishing real tasks, like a workout, chores or studying. A task earns about half its length in screen time, so scrolling stops being the default and becomes a reward. See [how it compares with Apple Screen Time](/vs/apple-screen-time).",
+          text: "That's how [Drift](/) works. It locks the apps you choose, and you unlock time by finishing real tasks, like a workout, chores or studying. Thirty minutes of finished work buys 15 minutes, so scrolling stops being the default and becomes a reward. See [how it compares with Apple Screen Time](/vs/apple-screen-time).",
         },
       ],
     },

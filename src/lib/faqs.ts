@@ -9,12 +9,12 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "What is Drift?",
     answer:
-      "Drift is an app blocker for iPhone that locks distracting apps until you complete tasks you choose. You earn your screen time back by doing something first.",
+      "Drift is a daily planner, focus timer and app blocker for iPhone. You plan your day, record yourself working or use a plain timer, and trade finished work for screen time. The apps that distract you stay locked in between.",
   },
   {
     question: "Does Drift really block apps?",
     answer:
-      "Yes. Drift uses Apple's Screen Time shield, so blocked apps stay locked at the system level.",
+      "Yes. Drift uses Apple's Screen Time, so iOS itself does the blocking. iOS also decides the exact moment apps lock and unlock, so it can happen a little late.",
   },
   {
     question: "How is Drift different from Apple's built-in Screen Time limits?",
@@ -22,9 +22,9 @@ export const HOME_FAQS: Faq[] = [
       "Screen Time limits are easy to tap past. Drift uses the same system-level shield, but blocked apps only unlock after you finish a task, so the minutes are earned instead of ignored.",
   },
   {
-    question: "How does task verification work?",
+    question: "Do I have to record myself?",
     answer:
-      "You mark tasks complete or submit quick proof when a task needs it. If something is reviewed incorrectly, you can appeal it.",
+      "No. If you can't film, use the plain timer and show what you did with a photo, a short video or a few words. AI checks it either way, and you can contact us if it gets something wrong.",
   },
   {
     question: "Can parents use Drift to manage their kids' screen time?",
@@ -34,12 +34,12 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "What data does Drift collect?",
     answer:
-      "Drift stores the information needed to run your account, tasks, earned time, and proof you choose to submit. We do not sell your data.",
+      "What it needs to run your account, tasks and screen time. Recordings stay on your phone; only a few still pictures are sent to be checked, and we don't keep them. We don't sell your data. Our privacy policy has the details.",
   },
   {
     question: "How do I manage my account?",
     answer:
-      "Account settings, data controls, and deletion live inside the Drift app. This website does not have a login.",
+      "Account settings and deletion live inside the Drift app. This website does not have a login.",
   },
   {
     question: "Who is Drift for?",
@@ -49,7 +49,7 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "How much does Drift cost?",
     answer:
-      "Personal is $4.99/month or $29.99/year. Family — where a parent assigns tasks to their kids' devices and approves them to unlock screen time — runs $7.99/month for one child up to $19.99/month for five. There's no free tier.",
+      "Personal accounts are free right now, with no limits and no ads. Family, where a parent sets tasks on their kids' iPhones and approves them, is a subscription: $7.99/month for one child up to $19.99/month for five.",
   },
   {
     question: "Is Drift available on Android?",

@@ -11,7 +11,7 @@ export const vsAppleScreenTime: Article = {
   intro:
     "Apple Screen Time is free, built into every iPhone, and genuinely good. Drift is built on the same system. The difference is what happens when your time runs out: Screen Time asks you to stop, Drift asks you to earn more first.",
   published: "2026-11-19",
-  updated: "2026-11-19",
+  updated: "2026-12-25",
   sections: [
     {
       heading: "The short answer",
@@ -32,7 +32,7 @@ export const vsAppleScreenTime: Article = {
           caption: "Apple Screen Time compared with Drift",
           columns: ["", "Apple Screen Time", "Drift"],
           rows: [
-            ["Price", "Free, built in", "$4.99/month or $29.99/year"],
+            ["Price", "Free, built in", "Free for personal use right now"],
             [
               "How it limits apps",
               "A daily time budget per app or category",
@@ -46,7 +46,7 @@ export const vsAppleScreenTime: Article = {
             [
               "Getting more time",
               "Tap for one more minute, 15 minutes, or the rest of the day",
-              "Finish a task or a focus session",
+              "Finish a task on your list",
             ],
             [
               "Schedules",
@@ -100,15 +100,15 @@ export const vsAppleScreenTime: Article = {
           items: [
             {
               title: "Your time is a balance",
-              text: "You start the day with what you've earned. The balance only goes down while you're using the apps you chose to block.",
+              text: "Your apps start the day locked. Plan two tasks and you get 30 minutes. The balance only goes down while you're using the apps you chose to block.",
             },
             {
               title: "You earn it by doing things",
-              text: "A task pays about half its length in screen time, up to 60 minutes per task. A 30-minute workout earns 15 minutes. A Drift In focus session earns time too.",
+              text: "Thirty minutes of finished work buys 15 minutes of screen time, and an hour buys 30. Short tasks add up.",
             },
             {
-              title: "Tasks can need proof",
-              text: "When a task needs proof, you add a short note, photo or video, and it's checked before the time is added.",
+              title: "You show what you did",
+              text: "Record yourself working, or add a photo, short video or note. It's checked before the time is added.",
             },
             {
               title: "At zero, apps lock",
@@ -129,10 +129,10 @@ export const vsAppleScreenTime: Article = {
         {
           type: "list",
           items: [
-            "**It's free** and already on your phone. Nothing to install or pay for.",
+            "**It's already on your phone.** Nothing to install, no account to make.",
             "**It does more than app limits:** content filtering, communication limits, and purchase restrictions are Apple's, not Drift's.",
             "**It works across devices,** including iPad and Mac. Drift is iPhone only.",
-            "**Its timing is more exact.** iOS reports blocked-app use to apps like Drift in roughly 15-minute windows, so Drift's countdown is approximate.",
+            "**Its timing is more exact.** iOS decides when apps like Drift hear about usage, so Drift can lock or unlock a little late.",
           ],
         },
       ],
@@ -189,7 +189,7 @@ export const vsAppleScreenTime: Article = {
     {
       question: "How much does Drift cost compared with Screen Time?",
       answer:
-        "Apple Screen Time is free. Drift Personal is $4.99 a month or $29.99 a year, and there's no free tier.",
+        "Both are free for one person right now. Drift's Family plan is a subscription, from $7.99 a month.",
     },
   ],
   cta: {

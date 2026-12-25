@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Cream / green-neutral surfaces (never beige/brown)
+        // Surfaces
         paper: {
           warm: "var(--paper-warm)",
           card: "var(--paper-card)",
@@ -69,16 +69,16 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-newsreader)", "Georgia", "serif"],
-        body: ["var(--font-manrope)", "system-ui", "sans-serif"],
-        wordmark: ["var(--font-oswald)", "sans-serif"],
-        kicker: ["var(--font-manrope)", "system-ui", "sans-serif"],
+        display: ["var(--font-onest)", "system-ui", "sans-serif"],
+        body: ["var(--font-onest)", "system-ui", "sans-serif"],
+        wordmark: ["var(--font-unbounded)", "sans-serif"],
+        kicker: ["var(--font-onest)", "system-ui", "sans-serif"],
       },
       borderRadius: {
         chip: "10px",
-        btn: "13px",
-        card: "18px",
-        sheet: "22px",
+        btn: "999px",
+        card: "24px",
+        sheet: "32px",
       },
       boxShadow: {
         soft: "var(--shadow-soft)",

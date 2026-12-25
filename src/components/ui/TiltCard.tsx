@@ -24,7 +24,7 @@ const TiltCard = ({
   children,
   className = "",
   radius = 18,
-  glowColor = "rgba(127, 190, 150, 0.5)",
+  glowColor = "rgba(46, 194, 126, 0.5)",
   maxTilt = 9,
   featured = false,
 }: TiltCardProps) => {

@@ -29,7 +29,7 @@ const TermsPage = () => (
   <LegalPageLayout
     title="Terms of Service"
     intro="Plain-language terms for using Drift. Please read them before joining."
-    lastUpdated="June 17, 2026"
+    lastUpdated="December 25, 2026"
     sections={sections}
   >
     <section id="acceptance">
@@ -44,8 +44,8 @@ const TermsPage = () => (
     <section id="use-of-drift">
       <h2>Use of Drift</h2>
       <p>
-        Drift is a screen-time tool designed to help you build healthier digital
-        habits. By using Drift:
+        Drift is a planning, focus and screen-time tool designed to help you get
+        things done and build healthier digital habits. By using Drift:
       </p>
       <ul>
         <li>You agree to use it lawfully and for its intended purpose</li>
@@ -68,9 +68,11 @@ const TermsPage = () => (
     <section id="user-content">
       <h2>User Content and Task Submissions</h2>
       <p>
-        When you submit task proof, you grant Drift a license to use, store, and
-        process that content for verification and improvement. You represent that
-        you have the right to submit what you share.
+        When you submit task proof, you allow Drift to process it to check the
+        task, as described in our <a href="/privacy">Privacy Policy</a>.
+        Recordings you make are yours and stay on your phone unless you share
+        them. Only submit or share what you have the right to, and don&apos;t
+        film other people without their permission.
       </p>
     </section>
 

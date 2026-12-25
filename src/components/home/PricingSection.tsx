@@ -1,19 +1,16 @@
 import Link from "next/link";
 import Kicker from "@/components/ui/Kicker";
-import BlurText from "@/components/ui/BlurText";
 import TiltCard from "@/components/ui/TiltCard";
 import { APP_STORE_URL } from "@/lib/links";
 
 const PricingSection = () => {
-  // Two paid plans, no free tier.
+  // Personal is free with no limits for now; Family is a subscription.
   const personal = [
-    "Block apps with iOS Screen Time",
-    "Earn time with everyday tasks",
-    "Difficulty tiers & live countdown",
-    "Seedling to Old Growth levels",
-    "Recurring tasks & routines",
-    "Blocked hours (bedtime, deep work)",
-    "Advanced streaks & XP insights",
+    "Unlimited tasks and blocked apps",
+    "Record yourself, or use the plain timer",
+    "Proof checked by AI",
+    "Blocked hours for class, sleep or deep work",
+    "Friends",
   ];
   const family = [
     "Link up to 5 kids' devices",
@@ -25,63 +22,36 @@ const PricingSection = () => {
   return (
     <section
       id="pricing"
-      className="dot-transition-panel dot-transition-panel-below scroll-mt-20"
+      className="scroll-mt-20 border-t border-line"
     >
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-24">
         <div className="max-w-2xl">
           <Kicker>Pricing</Kicker>
-          <BlurText
-            as="h2"
-            text="One person or the whole house."
-            animateBy="words"
-            direction="top"
-            delay={90}
-            className="mt-5 font-display text-4xl sm:text-5xl leading-tight text-ink-deep"
-          />
+          <h2 className="mt-5 font-display text-4xl sm:text-5xl leading-tight text-ink-deep">
+            One person or the whole house.
+          </h2>
           <p className="mt-5 text-lg text-ink-mid leading-relaxed">
-            No free tier. Go solo with Personal, or set up parent-and-kids
-            accountability across separate devices with Family.
+            Drift is free on your own. Family is a subscription for parents who
+            want to set tasks on their kids&apos; iPhones.
           </p>
         </div>
 
         <div className="mobile-card-rail mt-14 md:grid md:grid-cols-2 md:gap-6 max-w-4xl">
           {/* Personal — highlighted deep green, with tactile 3D tilt */}
-          <TiltCard radius={18} glowColor="rgba(127, 190, 150, 0.55)" featured>
+          <TiltCard radius={24} glowColor="rgba(46, 194, 126, 0.55)" featured>
             <div className="relative h-full rounded-card bg-earn-deep text-cta-text shadow-lift p-8 flex flex-col overflow-hidden">
               <div className="absolute right-5 top-5">
-                <span className="inline-flex items-center rounded-full bg-cta-text/15 px-3 py-1.5 font-kicker uppercase tracking-[0.14em] text-[10px] text-cta-text">
-                  Most popular
+                <span className="inline-flex items-center rounded-full bg-black/15 px-3 py-1.5 font-kicker uppercase tracking-[0.14em] text-[10px] text-cta-text">
+                  Free right now
                 </span>
               </div>
               <h3 className="font-display text-2xl">Personal</h3>
-              <p className="mt-1 text-cta-text/70">For one person, all in.</p>
-              <div className="mt-6 grid grid-cols-2 gap-3">
-                <div className="rounded-[14px] border border-cta-text/15 bg-cta-text/8 p-4">
-                  <p className="font-kicker text-[10px] uppercase tracking-[0.14em] text-cta-text/60">
-                    Monthly
-                  </p>
-                  <div className="mt-2 flex items-baseline gap-1">
-                    <span className="font-display text-4xl">$4.99</span>
-                    <span className="text-sm text-cta-text/70">/mo</span>
-                  </div>
-                </div>
-                <div className="rounded-[14px] border border-cta-text/25 bg-cta-text/14 p-4">
-                  <div className="flex items-center justify-between">
-                    <p className="font-kicker text-[10px] uppercase tracking-[0.14em] text-cta-text/60">
-                      Yearly
-                    </p>
-                    <span className="rounded-full bg-cta-text/20 px-2 py-0.5 text-[9px] font-medium text-cta-text">
-                      Save 50%
-                    </span>
-                  </div>
-                  <div className="mt-2 flex items-baseline gap-1">
-                    <span className="font-display text-4xl">$29.99</span>
-                    <span className="text-sm text-cta-text/70">/yr</span>
-                  </div>
-                </div>
+              <p className="mt-1 text-cta-text/70">For your own phone.</p>
+              <div className="mt-6 flex items-baseline gap-2">
+                <span className="font-display text-5xl">$0</span>
               </div>
-              <p className="mt-3 text-sm text-cta-text/70">
-                Choose monthly or yearly inside the app.
+              <p className="mt-2 text-sm text-cta-text/70">
+                No limits, no ads, no card needed.
               </p>
               <ul className="mt-7 space-y-3 flex-1">
                 {personal.map((item) => (
@@ -102,7 +72,7 @@ const PricingSection = () => {
           </TiltCard>
 
           {/* Family — clean paper card with a subtle tilt */}
-          <TiltCard radius={18} glowColor="rgba(127, 190, 150, 0.35)">
+          <TiltCard radius={24} glowColor="rgba(46, 194, 126, 0.35)">
             <div className="relative h-full rounded-card bg-paper-card border border-line shadow-soft p-8 flex flex-col">
               <div className="absolute right-5 top-5">
                 <span className="inline-flex items-center rounded-full bg-earn-sage-lo px-3 py-1.5 font-kicker uppercase tracking-[0.14em] text-[10px] text-earn-sage">

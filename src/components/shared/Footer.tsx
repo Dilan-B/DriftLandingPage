@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DriftMark from "@/components/decorative/DriftMark";
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -9,7 +10,7 @@ const Footer = () => {
       links: [
         { href: "/#how", label: "How it works" },
         { href: "/#features", label: "Features" },
-        { href: "/#ladder", label: "Growth ladder" },
+        { href: "/#record", label: "Record yourself" },
         { href: "/#pricing", label: "Pricing" },
         { href: "/family", label: "Family plan" },
       ],
@@ -54,14 +55,13 @@ const Footer = () => {
         <div className="grid grid-cols-2 gap-10 md:grid-cols-6">
           <div className="col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <span className="font-wordmark font-bold text-2xl tracking-tight text-ink-deep">
+              <DriftMark className="h-8 w-auto" />
+              <span className="font-wordmark font-extrabold text-xl uppercase tracking-tight text-ink-deep">
                 Drift
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-earn-terra mt-2" />
             </div>
             <p className="text-ink-mid text-[15px] leading-relaxed max-w-xs">
-              Block the apps you keep opening. Earn the minutes back by doing
-              something first.
+              Plan your day, do the work, then take the break you earned.
             </p>
             <div className="mt-5 flex gap-3">
               {social.map((s) => (

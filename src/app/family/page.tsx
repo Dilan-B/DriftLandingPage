@@ -25,7 +25,7 @@ export const metadata: Metadata = pageMetadata({
 const steps = [
   {
     title: "Set up your family",
-    text: "Create a parent account in Drift and choose the Family plan. You get a private 6-character family code.",
+    text: "Create a parent account in Drift, choose the Family plan and agree to our notice about children's data. You get a private 6-character family code.",
   },
   {
     title: "Add your kid's iPhone",
@@ -108,17 +108,17 @@ const faqs = [
   {
     question: "Is my phone blocked too?",
     answer:
-      "No. The parent account is for managing your family. If you want Drift for your own phone, that's the Personal plan.",
+      "No. The parent account is for managing your family. If you want Drift for your own phone, use a personal account, which is free.",
   },
   {
     question: "How much does the Family plan cost?",
     answer:
-      "$7.99 a month for one kid, plus $3 a month for each additional kid, up to $19.99 a month for five. There's no free tier.",
+      "$7.99 a month for one kid, plus $3 a month for each additional kid, up to $19.99 a month for five.",
   },
   {
     question: "What information does Drift collect about my child?",
     answer:
-      "Very little: the first name they join with, the tasks you assign, and their screen-time balance. No email, photos, location or contacts, and no AI. You can ask us to delete it at any time. Our privacy policy has the details.",
+      "Very little: the first name they join with, the tasks you assign, and their screen-time balance. No email, photos, location or contacts, and no AI. You can review or delete it in your app at any time. Our privacy policy has the details.",
   },
 ];
 

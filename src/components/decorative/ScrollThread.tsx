@@ -239,15 +239,15 @@ const ScrollThread = () => {
           </linearGradient>
           <radialGradient id="thread-ball-grad">
             <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="34%" stopColor="var(--earn-terra)" />
-            <stop offset="100%" stopColor="rgba(45,122,82,0)" />
+            <stop offset="34%" stopColor="#ffc83d" />
+            <stop offset="100%" stopColor="rgba(255,179,31,0)" />
           </radialGradient>
         </defs>
         <path ref={trackRef} className="thread-track" fill="none" />
         <path ref={drawRef} className="thread-draw" fill="none" />
         <g ref={ballRef} className="scroll-thread-ball">
           <circle className="thread-ball-halo" r="15" fill="url(#thread-ball-grad)" />
-          <circle className="thread-ball-core" r="4.5" fill="#ffffff" />
+          <circle className="thread-ball-core" r="6" fill="#ffc83d" />
         </g>
       </svg>
     </div>
