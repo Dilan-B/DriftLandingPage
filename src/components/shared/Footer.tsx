@@ -55,7 +55,7 @@ const Footer = () => {
         <div className="grid grid-cols-2 gap-10 md:grid-cols-6">
           <div className="col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <DriftMark className="h-8 w-auto" />
+              <DriftMark className="h-10 w-auto" />
               <span className="font-wordmark font-extrabold text-xl uppercase tracking-tight text-ink-deep">
                 Drift
               </span>

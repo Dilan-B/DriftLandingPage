@@ -1,10 +1,16 @@
 import { useId } from "react";
 
-/** The logo: a D you look through, onto the sun, hills and path. */
+/** The app icon: a D you look through, onto the sun, hills and path. The green
+ *  tile keeps the cream D readable on light backgrounds. */
 const DriftMark = ({ className }: { className?: string }) => {
   const id = useId();
   return (
-    <svg viewBox="286 176 520 672" className={className} aria-hidden="true">
+    <svg viewBox="0 0 1024 1024" className={className} aria-hidden="true">
+      <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#0B513C" />
+        <stop offset="1" stopColor="#127F5D" />
+      </linearGradient>
+      <rect width="1024" height="1024" rx="230" fill={`url(#${id}-bg)`} />
       <clipPath id={id}>
         <path d="M286 176H520C704 176 806 318 806 512S704 848 520 848H286Z" />
       </clipPath>
