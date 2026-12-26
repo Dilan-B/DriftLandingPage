@@ -4,11 +4,11 @@ import Phone from "@/components/decorative/Phone";
 const POINTS = [
   {
     title: "Prop up your phone and start",
-    body: "The screen dims, your apps stay locked, and the clock stops if you leave.",
+    body: "The screen goes black to save battery, your apps stay locked, and the clock stops if you leave.",
   },
   {
     title: "Keep it or share it",
-    body: "A whole session becomes a short timelapse. It stays on your phone unless you share it.",
+    body: "A whole session becomes a short timelapse. It stays on your phone unless you post or share it.",
   },
   {
     title: "Can't film?",

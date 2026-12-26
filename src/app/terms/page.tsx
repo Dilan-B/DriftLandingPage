@@ -70,8 +70,8 @@ const TermsPage = () => (
       <p>
         When you submit task proof, you allow Drift to process it to check the
         task, as described in our <a href="/privacy">Privacy Policy</a>.
-        Recordings you make are yours and stay on your phone unless you share
-        them. Only submit or share what you have the right to, and don&apos;t
+        Recordings you make are yours and stay on your phone unless you post or
+        share them. When you post one to your friends, or comment on a post, you allow us to store it, screen it and show it to the people who can see that post until you delete it. Only submit or share what you have the right to, and don&apos;t
         film other people without their permission.
       </p>
     </section>
@@ -97,6 +97,11 @@ const TermsPage = () => (
         <li>Transmit malware or harmful code</li>
         <li>Violate anyone&apos;s rights or privacy</li>
       </ul>
+      <p>
+        We have no tolerance for objectionable content or abusive users. Posts and comments are screened before they appear, and anyone who can see one can report it or block the person who made it. We review reports within 24 hours, remove
+        content that breaks these rules, and close the accounts of people who post
+        it. See our <a href="/community-guidelines">Community Guidelines</a>.
+      </p>
     </section>
 
     <section id="app-store">

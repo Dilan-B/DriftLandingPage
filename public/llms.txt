@@ -14,9 +14,10 @@ Drift is made for anyone who keeps opening the same apps without meaning to: stu
 ## Key features
 
 - System-level blocking through Apple Screen Time, not an overlay that can be dismissed
-- Recordings stay on the phone unless the user shares them
+- Recordings stay on the phone unless the user posts or shares them
 - Blocked hours that stay locked even with saved minutes (class, sleep, deep work)
-- Friends can see how much screen time each other earned today
+- Friends: post a timelapse of a finished task, like and comment on theirs, and see how much screen time each other earned today. Posts are visible to friends only
+- Pacts: two friends stay locked until both have finished a task
 - Family plan: a parent assigns tasks to their kids' iPhones and approves them before screen time unlocks; no AI or recordings for kids
 
 ## How Drift differs from Apple Screen Time limits

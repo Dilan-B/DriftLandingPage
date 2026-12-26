@@ -25,14 +25,14 @@ const CommunityGuidelinesPage = () => (
   <LegalPageLayout
     title="Community Guidelines"
     intro="Drift is built on trust and respect. These guidelines keep it safe, inclusive, and focused on genuine growth."
-    lastUpdated="June 17, 2026"
+    lastUpdated="December 25, 2026"
     sections={sections}
   >
     <section id="overview">
       <h2>Overview</h2>
       <p>
-        If Drift includes friends or shared activity, everyone is expected to
-        follow these guidelines. They&apos;re simple: be kind, be honest, and
+        These apply to everything you post, write or send to friends in Drift.
+        They&apos;re simple: be kind, be honest, and
         respect other people&apos;s privacy.
       </p>
     </section>
@@ -90,6 +90,7 @@ const CommunityGuidelinesPage = () => (
       <p>
         Don&apos;t share other people&apos;s personal information — phone numbers,
         addresses, real names, or financial details — without explicit consent.
+        Don&apos;t post recordings with other people in them unless they agreed.
       </p>
     </section>
 
@@ -97,7 +98,8 @@ const CommunityGuidelinesPage = () => (
       <h2>Reporting Violations</h2>
       <p>See something that breaks these guidelines? Report it by:</p>
       <ul>
-        <li>Tapping Report on a user&apos;s profile or submission in the app</li>
+        <li>Tapping the menu on a post or comment in the app, then Report. It disappears for you straight away</li>
+        <li>Tapping Block, so you no longer see each other</li>
         <li>
           Emailing{" "}
           <a href={`mailto:${CONTACT_INBOX}`}>
@@ -111,9 +113,9 @@ const CommunityGuidelinesPage = () => (
     <section id="enforcement">
       <h2>Enforcement</h2>
       <p>
-        Violations may lead to warnings, content removal, temporary suspension,
-        or permanent termination. We review reports case-by-case and give users a
-        chance to explain when appropriate.
+        We review reports within 24 hours. Content that breaks these guidelines is
+        removed, and the person who posted it may be suspended or lose their
+        account. If you think we got it wrong, email us.
       </p>
     </section>
   </LegalPageLayout>

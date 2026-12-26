@@ -26,6 +26,11 @@ export const HOME_FAQS: Faq[] = [
     answer:
       "No. If you can't film, use the plain timer and show what you did with a photo, a short video or a few words. AI checks it either way, and you can contact us if it gets something wrong.",
   },
+    {
+    question: "Who can see what I post?",
+    answer:
+      "Only the friends you've added in Drift. Nothing is posted unless you choose to, you can delete a post at any time, and you can report or block anyone.",
+  },
   {
     question: "Can parents use Drift to manage their kids' screen time?",
     answer:
@@ -34,7 +39,7 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "What data does Drift collect?",
     answer:
-      "What it needs to run your account, tasks and screen time. Recordings stay on your phone; only a few still pictures are sent to be checked, and we don't keep them. We don't sell your data. Our privacy policy has the details.",
+      "What it needs to run your account, tasks and screen time. Recordings stay on your phone unless you post one to your friends; to check a task, only a few still pictures are sent, and we don't keep them. We don't sell your data. Our privacy policy has the details.",
   },
   {
     question: "How do I manage my account?",

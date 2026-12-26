@@ -77,13 +77,29 @@ const PrivacyPage = () => (
           <strong>Proof results:</strong> the type of proof (note, photo, video
           or recording), any note you write, a short description of what the
           proof showed, and the result. We don&apos;t store the photos, videos or
-          still pictures themselves. See{" "}
+          still pictures you send as proof. See{" "}
           <a href="#ai-verification">Recordings &amp; AI Checks</a>.
         </li>
         <li>
           <strong>Friends:</strong> who you&apos;re connected to, and requests
           you send or receive. We also keep a one-way hash of your email address
           so people who already have it can find you from their contacts.
+        </li>
+        <li>
+          <strong>Posts:</strong> if you post a recording to your friends, we
+          store the timelapse, a still picture from it, the task&apos;s title and
+          length, and any note you add. See <a href="#social">Friends</a>.
+        </li>
+        <li>
+          <strong>Likes and comments:</strong> the posts you like and the
+          comments you write.
+        </li>
+        <li>
+          <strong>Pacts:</strong> who a pact was with, when it started and ended,
+          and when each of you finished a task.
+        </li>
+        <li>
+          <strong>Reports and blocks:</strong> posts and comments you report, and people you block.
         </li>
         <li>
           <strong>Setup answers:</strong> the choices you make when you first
@@ -129,7 +145,7 @@ const PrivacyPage = () => (
         <li>
           <strong>Your recordings:</strong> when you record yourself working,
           the timelapse is made and kept on your iPhone. It leaves your phone only
-          if you share it. You can delete it in the app at any time.
+          if you post it to your friends or share it yourself. You can delete it in the app at any time.
         </li>
         <li>
           <strong>Blocked apps:</strong> Apple&apos;s Screen Time system gives
@@ -159,7 +175,8 @@ const PrivacyPage = () => (
       <ul>
         <li>To run Drift: track tasks, earned time and blocking</li>
         <li>To check proof of finished tasks with AI (personal accounts)</li>
-        <li>To connect you with friends you add</li>
+        <li>To connect you with friends you add, and show them what you post</li>
+        <li>To screen posts and comments and act on reports</li>
         <li>To send notifications you&apos;ve allowed</li>
         <li>To understand how the app is used and fix problems</li>
         <li>To prevent fraud and abuse</li>
@@ -177,7 +194,7 @@ const PrivacyPage = () => (
       <ul>
         <li>
           <strong>A recording of you working:</strong> up to five still pictures
-          taken from it. The timelapse itself is not uploaded.
+          taken from it. The timelapse itself is not uploaded for this check.
         </li>
         <li>
           <strong>A photo:</strong> the photo.
@@ -196,7 +213,13 @@ const PrivacyPage = () => (
         a plain timer and another kind of proof.
       </p>
       <p>
-        We don&apos;t keep the pictures. We keep the result and a short written
+        If you post a recording to your friends, three still pictures from it, the
+        task&apos;s title and your note are also sent to OpenAI to screen for
+        content we don&apos;t allow. The timelapse isn&apos;t sent to OpenAI. The text of a
+        comment you write is sent to OpenAI for the same screening.
+      </p>
+      <p>
+        We don&apos;t keep the pictures used to check a task. We keep the result and a short written
         description of what they showed. Under OpenAI&apos;s API terms, this data
         isn&apos;t used to train their models, and they may hold it for up to 30
         days to check for abuse. We don&apos;t use facial recognition. Please avoid
@@ -212,9 +235,45 @@ const PrivacyPage = () => (
       <h2>Friends</h2>
       <p>
         Friends you add can see your username, profile photo, and how much screen
-        time you earned and used today. They can&apos;t see your tasks, your proof
-        or your recordings unless you share a recording yourself.
+        time you earned and used today. They
+        can&apos;t see your tasks, your proof or your recordings unless you post
+        or share one.
       </p>
+
+      <h3>Posts</h3>
+      <p>
+        Nothing is posted automatically. When you choose to post a recording, your
+        current friends can see the timelapse, its task title and length, and your
+        note, along with your username and photo. They may get a notification
+        with the task title. People you add later can see your
+        earlier posts too. Posts are never public. You can delete a post at any
+        time, which removes the video and picture from our storage.
+      </p>
+
+      <h3>Likes and comments</h3>
+      <p>
+        Anyone who can see a post can see who commented on it, what they wrote,
+        and how many people liked it. That can include friends of the person who
+        posted it who aren&apos;t your friends. We tell the person who posted it when
+        someone comments. You can take back a like, delete your own comments, and
+        delete any comment on your own posts.
+      </p>
+      <p>
+        You can report a post or a comment, remove a friend or block someone from the app. A
+        report is reviewed by us, and we may look at the post or comment to do that. We
+        don&apos;t tell the other person who reported them, or that you blocked
+        them.
+      </p>
+
+      <h3>Pacts</h3>
+      <p>
+        In a pact, you and a friend keep your chosen apps locked until you&apos;ve
+        each finished a task. Your friend can see that you joined, whether
+        you&apos;ve finished, and if you leave. They can&apos;t see which task it
+        was or which apps you block.
+      </p>
+
+      <h3>Finding you</h3>
       <p>
         People can find you by typing your exact username, or from their contacts
         if they have the email address you use for Drift. You can remove a friend
@@ -259,7 +318,8 @@ const PrivacyPage = () => (
         We don&apos;t collect a child&apos;s email, phone number, photos, videos,
         recordings, birthday, location, contacts or calendar. We don&apos;t
         collect usage events from child accounts. Nothing a child does is sent to
-        OpenAI, and child accounts don&apos;t have friends.
+        OpenAI, and child accounts don&apos;t have friends, posts,
+        comments or pacts.
       </p>
 
       <h3>Who can see it</h3>
@@ -309,8 +369,8 @@ const PrivacyPage = () => (
           (United States)
         </li>
         <li>
-          <strong>OpenAI:</strong> checking proof of finished tasks (personal
-          accounts only)
+          <strong>OpenAI:</strong> checking proof of finished tasks and screening
+          posts and comments (personal accounts only)
         </li>
         <li>
           <strong>Apple and RevenueCat:</strong> subscriptions and payments
@@ -343,6 +403,16 @@ const PrivacyPage = () => (
           your account
         </li>
         <li>
+          <strong>Posts:</strong> until you delete them or your account. The video
+          and picture are removed from storage; the title and note are hidden and
+          erased with your account.
+        </li>
+        <li>
+          <strong>Comments and likes:</strong> until you delete your account or the
+          person who posted deletes theirs. A comment you delete is hidden from
+          everyone straight away and erased with your account.
+        </li>
+        <li>
           <strong>Usage events:</strong> 13 months
         </li>
         <li>
@@ -365,7 +435,7 @@ const PrivacyPage = () => (
       </ul>
       <p>
         You can delete your account from Profile in the app. This permanently
-        erases your profile, photo, tasks, history, friendships and usage events,
+        erases your profile, photo, posts, comments, likes, pacts, tasks, history, friendships and usage events,
         and any children in your family. Recordings on that phone are deleted
         too. Copies may remain in backups for a
         limited time before they&apos;re overwritten.
@@ -381,6 +451,7 @@ const PrivacyPage = () => (
       <ul>
         <li>Edit your username and profile photo in the app</li>
         <li>Use Drift without recording yourself, and delete any recording you&apos;ve made</li>
+        <li>Post nothing, delete any post or comment, and report or block people</li>
         <li>Turn camera, photos, contacts, motion or notification access off in iOS Settings</li>
         <li>Delete your account in the app</li>
         <li>

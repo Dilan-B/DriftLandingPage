@@ -30,7 +30,7 @@ const FeaturesSection = () => {
     },
     {
       title: "Friends",
-      body: "See how much screen time your friends earned today, and let them see yours.",
+      body: "Post a timelapse, like and comment on theirs, or make a pact to finish together.",
       icon: "friends",
     },
   ];

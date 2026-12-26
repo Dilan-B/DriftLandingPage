@@ -4,6 +4,7 @@ import ProblemSection from "@/components/home/ProblemSection";
 import ScrollStory from "@/components/home/ScrollStory";
 import FeaturesSection from "@/components/home/FeaturesSection";
 import RecordSection from "@/components/home/RecordSection";
+import FriendsSection from "@/components/home/FriendsSection";
 import PricingSection from "@/components/home/PricingSection";
 import FAQSection from "@/components/home/FAQSection";
 import DoorSection from "@/components/home/DoorSection";
@@ -40,6 +41,7 @@ export default function Home() {
       <ProblemSection />
       <ScrollStory />
       <RecordSection />
+      <FriendsSection />
       <FeaturesSection />
       <PricingSection />
       <FAQSection />
