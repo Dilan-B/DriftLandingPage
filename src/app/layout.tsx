@@ -11,6 +11,7 @@ import { OG_IMAGES } from "@/lib/pageMetadata";
 import { organizationSchema, websiteSchema } from "@/lib/structuredData";
 
 const CF_ANALYTICS_TOKEN = "7120ab8188b34e949b4521f696556397";
+const GTM_ID = "GTM-M7NN3CHB";
 
 const DEFAULT_TITLE = "Drift: Focus Timer, Planner & App Blocker";
 const DEFAULT_DESCRIPTION =
@@ -81,6 +82,12 @@ const themeScript = `
 (function(){try{var t=localStorage.getItem('drift-theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('dark');}}catch(e){}})();
 `;
 
+const gtmScript = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+`;
+
 export default function RootLayout({
   children,
 }: {
@@ -94,6 +101,12 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Google Tag Manager */}
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+        />
+        <script dangerouslySetInnerHTML={{ __html: gtmScript }} />
       </head>
       <body>
         <MotionProvider>

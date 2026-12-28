@@ -38,7 +38,7 @@ const PrivacyPage = () => (
   <LegalPageLayout
     title="Privacy Policy"
     intro="We've kept this short and human-readable. Here's exactly what Drift collects, why, and who can see it."
-    lastUpdated="December 25, 2026"
+    lastUpdated="December 28, 2026"
     sections={sections}
   >
     <section id="overview">
@@ -497,9 +497,37 @@ const PrivacyPage = () => (
     <section id="website">
       <h2>This Website</h2>
       <p>
-        driftproductivity.com doesn&apos;t have accounts or logins. We use
-        Cloudflare Web Analytics, which counts visits without cookies and
-        without tracking you across sites. If you use the Contact
+        driftproductivity.com doesn&apos;t have accounts or logins. We use two
+        tools to understand how people use the site:
+      </p>
+      <ul>
+        <li>
+          <strong>Cloudflare Web Analytics</strong> counts visits without
+          cookies and without tracking you across sites.
+        </li>
+        <li>
+          <strong>Google Analytics</strong>, loaded through Google Tag Manager,
+          sets cookies (their names start with &quot;_ga&quot;) to tell visits
+          apart. It sends Google information such as the pages you view, links
+          you click, how far you scroll, how you found us, your browser and
+          device type, and your approximate location.
+        </li>
+      </ul>
+      <p>
+        You can block or delete these cookies in your browser settings, or
+        install Google&apos;s{" "}
+        <a href="https://tools.google.com/dlpage/gaoptout">
+          Analytics opt-out add-on
+        </a>
+        . The site works the same without them. Google explains how it handles
+        this data in{" "}
+        <a href="https://policies.google.com/technologies/partner-sites">
+          its own policy
+        </a>
+        . These tools run on this website only, not in the Drift app.
+      </p>
+      <p>
+        If you use the Contact
         or Partner form, what you type is sent through our server (Supabase) and
         emailed to us by Resend, so we can reply.
       </p>
